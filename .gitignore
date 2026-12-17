@@ -1,0 +1,25 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and API keys
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Raw and processed documents
+data/raw/
+data/processed/
+
+# Database files
+*.duckdb
+*.wal
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+dataset/
