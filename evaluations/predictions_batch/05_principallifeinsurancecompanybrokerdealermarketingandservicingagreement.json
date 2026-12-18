@@ -1,0 +1,56 @@
+{
+  "contract_name": "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement",
+  "pdf_path": "dataset\\CUAD_v1\\full_contract_pdf\\Part_III\\Marketing\\Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement .PDF",
+  "total_pages": 13,
+  "total_chunks": 29,
+  "fields": {
+    "parties": {
+      "status": "extracted",
+      "result": {
+        "value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+        "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand.",
+        "page_number": 1,
+        "chunk_number": 1
+      }
+    },
+    "agreement_date": {
+      "status": "not_found",
+      "candidates": []
+    },
+    "effective_date": {
+      "status": "extracted",
+      "result": {
+        "value": "effective this ______ day of ________________, 2013",
+        "evidence": "effective this ______ day of ________________, 2013",
+        "page_number": 1,
+        "chunk_number": 1
+      }
+    },
+    "expiration_date": {
+      "status": "not_found",
+      "candidates": []
+    },
+    "governing_law": {
+      "status": "extracted",
+      "result": {
+        "value": "State of Iowa",
+        "evidence": "This Agreement shall be governed by and construed in accordance with the laws of the State of Iowa.",
+        "page_number": 6,
+        "chunk_number": 3
+      }
+    }
+  },
+  "validation_errors": [
+    {
+      "field": "parties",
+      "chunk_number": 1,
+      "page_number": 7,
+      "error": "Evidence not found in source text"
+    }
+  ],
+  "total_chunks_attempted": 29,
+  "successful_chunks": 29,
+  "failed_chunks": 0,
+  "processing_time_seconds": 416.1,
+  "status": "completed"
+}

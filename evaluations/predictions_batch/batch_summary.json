@@ -1,0 +1,47 @@
+[
+  {
+    "contract_name": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+    "status": "completed",
+    "chunks": 27,
+    "successful_chunks": 26,
+    "failed_chunks": 1,
+    "processing_time_seconds": 283.66,
+    "prediction_file": "01_limeenergyco09091999ex10distributoragreement.json"
+  },
+  {
+    "contract_name": "NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT",
+    "status": "completed",
+    "chunks": 1,
+    "successful_chunks": 1,
+    "failed_chunks": 0,
+    "processing_time_seconds": 6.35,
+    "prediction_file": "02_nelnetinc04082020ex1jointfilingagreement.json"
+  },
+  {
+    "contract_name": "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT",
+    "status": "completed",
+    "chunks": 16,
+    "successful_chunks": 16,
+    "failed_chunks": 0,
+    "processing_time_seconds": 147.95,
+    "prediction_file": "03_tuniucorp03062014ex10cooperationagreement.json"
+  },
+  {
+    "contract_name": "SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement",
+    "status": "completed",
+    "chunks": 16,
+    "successful_chunks": 15,
+    "failed_chunks": 1,
+    "processing_time_seconds": 174.46,
+    "prediction_file": "04_southernstarenergyinc20051202sb2aex9801890ex9affiliateagreement.json"
+  },
+  {
+    "contract_name": "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement",
+    "status": "completed",
+    "chunks": 29,
+    "successful_chunks": 29,
+    "failed_chunks": 0,
+    "processing_time_seconds": 416.1,
+    "prediction_file": "05_principallifeinsurancecompanybrokerdealermarketingandservicingagreement.json"
+  }
+]

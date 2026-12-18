@@ -1,0 +1,44 @@
+{
+  "contract_name": "NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT",
+  "pdf_path": "dataset\\CUAD_v1\\full_contract_pdf\\Part_III\\Joint Venture _ Filing\\NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT.PDF",
+  "total_pages": 1,
+  "total_chunks": 1,
+  "fields": {
+    "parties": {
+      "status": "extracted",
+      "result": {
+        "value": "Shelby J. Butterfield and BUTTERFIELD FAMILY TRUST",
+        "evidence": "/s/ Shelby J. Butterfield Shelby J. Butterfield\nBUTTERFIELD FAMILY TRUST\nBy: /s/ Shelby J. Butterfield Shelby J. Butterfield Co-Trustee",
+        "page_number": 1,
+        "chunk_number": 1
+      }
+    },
+    "agreement_date": {
+      "status": "extracted",
+      "result": {
+        "value": "March 27, 2020",
+        "evidence": "Dated: March 27, 2020.",
+        "page_number": 1,
+        "chunk_number": 1
+      }
+    },
+    "effective_date": {
+      "status": "not_found",
+      "candidates": []
+    },
+    "expiration_date": {
+      "status": "not_found",
+      "candidates": []
+    },
+    "governing_law": {
+      "status": "not_found",
+      "candidates": []
+    }
+  },
+  "validation_errors": [],
+  "total_chunks_attempted": 1,
+  "successful_chunks": 1,
+  "failed_chunks": 0,
+  "processing_time_seconds": 6.35,
+  "status": "completed"
+}

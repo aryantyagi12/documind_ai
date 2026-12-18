@@ -1,0 +1,90 @@
+{
+  "contract_name": "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT",
+  "pdf_path": "dataset\\CUAD_v1\\full_contract_pdf\\Part_II\\Commercial Contracts (Part II-A)\\Collaboration\\TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT.PDF",
+  "total_pages": 9,
+  "total_chunks": 16,
+  "fields": {
+    "parties": {
+      "status": "extracted",
+      "result": {
+        "value": "Nanjing Tuniu Technology Co., Ltd. and Beijing Tuniu Technology Co., Ltd.",
+        "evidence": "Party A: Nanjing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager\nParty B: Beijing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager",
+        "page_number": 7,
+        "chunk_number": 2
+      }
+    },
+    "agreement_date": {
+      "status": "needs_review",
+      "candidates": [
+        {
+          "value": "January 24, 2014",
+          "evidence": "This Cooperation Agreement (2014 Amendment) (this \"Agreement\") is entered into on January 24, 2014 in Beijing by and between:",
+          "page_number": 1,
+          "chunk_number": 1
+        },
+        {
+          "value": "September 17, 2008",
+          "evidence": "The Parties have entered into the Cooperation Agreement on September 17, 2008 in respect of the aforementioned cooperative matters (the \"Original Cooperation Agreement\").",
+          "page_number": 1,
+          "chunk_number": 2
+        }
+      ]
+    },
+    "effective_date": {
+      "status": "needs_review",
+      "candidates": [
+        {
+          "value": "execution date hereof",
+          "evidence": "commence from the execution date hereof",
+          "page_number": 3,
+          "chunk_number": 2
+        },
+        {
+          "value": "the date when the authorized representatives of the Parties sign hereon",
+          "evidence": "This Agreement shall take effect as of the date when the authorized representatives of the Parties sign hereon.",
+          "page_number": 6,
+          "chunk_number": 1
+        }
+      ]
+    },
+    "expiration_date": {
+      "status": "extracted",
+      "result": {
+        "value": "expiration date of the operation term of Party B",
+        "evidence": "end on the expiration date of the operation term of Party B",
+        "page_number": 3,
+        "chunk_number": 2
+      }
+    },
+    "governing_law": {
+      "status": "needs_review",
+      "candidates": [
+        {
+          "value": "laws of the People's Republic of China",
+          "evidence": "This Agreement shall be governed by and interpreted pursuant to the laws of the People's Republic of China",
+          "page_number": 5,
+          "chunk_number": 1
+        },
+        {
+          "value": "People's Republic of China",
+          "evidence": "This Agreement shall be governed by and interpreted pursuant to the laws of the People's Republic of China that are promulgated and are publicly available",
+          "page_number": 5,
+          "chunk_number": 2
+        }
+      ]
+    }
+  },
+  "validation_errors": [
+    {
+      "field": "parties",
+      "chunk_number": 1,
+      "page_number": 1,
+      "error": "Evidence not found in source text"
+    }
+  ],
+  "total_chunks_attempted": 16,
+  "successful_chunks": 16,
+  "failed_chunks": 0,
+  "processing_time_seconds": 147.95,
+  "status": "completed"
+}

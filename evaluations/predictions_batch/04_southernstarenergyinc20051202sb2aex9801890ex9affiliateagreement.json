@@ -1,0 +1,56 @@
+{
+  "contract_name": "SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement",
+  "pdf_path": "dataset\\CUAD_v1\\full_contract_pdf\\Part_I\\Affiliate_Agreements\\SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement.pdf",
+  "total_pages": 8,
+  "total_chunks": 16,
+  "fields": {
+    "parties": {
+      "status": "not_found",
+      "candidates": []
+    },
+    "agreement_date": {
+      "status": "not_found",
+      "candidates": []
+    },
+    "effective_date": {
+      "status": "extracted",
+      "result": {
+        "value": "upon acceptance of Affiliate's Program application",
+        "evidence": "The term of this Agreement will begin upon acceptance of Affiliate's Program application and will end when terminated by either party of this Agreement.",
+        "page_number": 7,
+        "chunk_number": 1
+      }
+    },
+    "expiration_date": {
+      "status": "not_found",
+      "candidates": []
+    },
+    "governing_law": {
+      "status": "extracted",
+      "result": {
+        "value": "law of the Federal Republic of Germany",
+        "evidence": "Even in case of agreements with foreign (non-German) Software Publishers and Affiliates, the law of the Federal Republic of Germany applies.",
+        "page_number": 8,
+        "chunk_number": 1
+      }
+    }
+  },
+  "validation_errors": [
+    {
+      "field": "parties",
+      "chunk_number": 1,
+      "page_number": 1,
+      "error": "Evidence not found in source text"
+    },
+    {
+      "chunk_number": 2,
+      "page_number": 5,
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "total_chunks_attempted": 16,
+  "successful_chunks": 15,
+  "failed_chunks": 1,
+  "processing_time_seconds": 174.46,
+  "status": "completed"
+}

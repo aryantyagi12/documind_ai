@@ -1,0 +1,78 @@
+{
+  "contract_name": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+  "fields": {
+    "parties": {
+      "status": "needs_review",
+      "candidates": [
+        {
+          "value": "Electric City Corp., a Delaware corporation and Electric City of Illinois LLC",
+          "evidence": "THIS DISTRIBUTOR AGREEMENT (the \"Agreement\") is made by and between Electric City Corp., a Delaware corporation (\"Company\") and Electric City of Illinois LLC (\"Distributor\") this 7th day of September, 1999.",
+          "page_number": 1,
+          "chunk_number": 1
+        },
+        {
+          "value": "Electric City Corp. and Electric City of Illinois L.L.C.",
+          "evidence": "Electric City Corp.\nElectric City of Illinois L.L.C.",
+          "page_number": 10,
+          "chunk_number": 2
+        }
+      ]
+    },
+    "agreement_date": {
+      "status": "extracted",
+      "result": {
+        "value": "September 7, 1999",
+        "evidence": "this 7th day of September, 1999.",
+        "page_number": 1,
+        "chunk_number": 1
+      }
+    },
+    "effective_date": {
+      "status": "needs_review",
+      "candidates": [
+        {
+          "value": "commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter",
+          "evidence": "The term of this Agreement shall be ten (10) years (the \"Term\") which shall commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter.",
+          "page_number": 2,
+          "chunk_number": 1
+        },
+        {
+          "value": "effective immediately",
+          "evidence": "this Agreement, subject to the commencement date established in Section 1.3, shall be effective immediately.",
+          "page_number": 6,
+          "chunk_number": 2
+        }
+      ]
+    },
+    "expiration_date": {
+      "status": "extracted",
+      "result": {
+        "value": "ten (10) years from the date upon which the Company delivers to Distributor the last Sample",
+        "evidence": "The term of this Agreement shall be ten (10) years (the \"Term\") which shall commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter.",
+        "page_number": 2,
+        "chunk_number": 1
+      }
+    },
+    "governing_law": {
+      "status": "needs_review",
+      "candidates": [
+        {
+          "value": "Illinois",
+          "evidence": "The parties acknowledge that the terms herein consist of there terms for Illinois.",
+          "page_number": 1,
+          "chunk_number": 3
+        },
+        {
+          "value": "State of Illinois",
+          "evidence": "This Agreement is to be construed according to the laws of the State of Illinois.",
+          "page_number": 10,
+          "chunk_number": 1
+        }
+      ]
+    }
+  },
+  "validation_errors": [],
+  "total_chunks_attempted": 27,
+  "successful_chunks": 27,
+  "failed_chunks": 0
+}

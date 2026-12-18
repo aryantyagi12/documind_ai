@@ -73,6 +73,45 @@ CURRENT PDF PAGE: {page_number}
 
 CONTRACT TEXT:
 {text}
+
+IMPORTANT DATE EXTRACTION RULES:
+
+Do not restrict date extraction to calendar dates.
+
+1. EFFECTIVE DATE:
+   - Extract explicit effective dates.
+   - Extract commencement dates defined through events.
+   - Examples: delivery of goods, completion of installation,
+     receipt of payment, or signing of the agreement.
+   - Extract clauses stating that the agreement becomes
+     effective immediately.
+   - If the agreement has multiple relevant clauses,
+     return each as a separate candidate.
+   - Do not assume the signing date is the effective date.
+
+2. EXPIRATION DATE:
+   - Extract explicit expiration dates.
+   - Extract contractual durations, such as 5 years or 10 years.
+   - Extract the event from which the duration begins.
+   - Example: "The agreement shall continue for ten years
+     from the date of delivery."
+   - Represent this as "10 years from the date of delivery".
+   - Do not calculate a calendar expiration date unless
+     the required starting date is explicitly available.
+
+3. TERMINATION VS EXPIRATION:
+   - Do not confuse early termination rights with natural
+     expiration of the agreement.
+   - A termination clause is not automatically an
+     expiration date.
+
+4. EVIDENCE:
+   - Evidence must be copied exactly from the source text.
+   - Never invent dates, events, or durations.
+   - If a relevant clause is found but its calendar date
+     is unknown, still extract the contractual condition.
+   - Return null only when no relevant information is found.
+
 """
 
         for attempt in range(3):

@@ -31,13 +31,23 @@ class ContractExtraction(BaseModel):
     )
 
     effective_date: ExtractedField = Field(
-        description="Date on which the agreement becomes effective."
+        description=(
+            "Extract the effective or commencement date. "
+            "It may be a calendar date, an immediate effective date, "
+            "or an event-based condition such as delivery of goods."
+        )
     )
 
     expiration_date: ExtractedField = Field(
-        description="Date on which the agreement expires."
+        description=(
+            "Extract the agreement's natural expiration date or term. "
+            "It may be a calendar date or a contractual duration "
+            "such as ten years from a specified event. "
+            "Do not confuse expiration with early termination."
+        )
     )
 
     governing_law: ExtractedField = Field(
         description="Jurisdiction whose laws govern the agreement."
     )
+    
