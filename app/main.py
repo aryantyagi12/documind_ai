@@ -1,21 +1,24 @@
+
 from fastapi import FastAPI
+from app.api.document_routes import router as document_router
 
 app = FastAPI(
-    title="Document Intelligence API",
-    description="AI-powered document extraction system",
+    title="AI-Powered Document Intelligence API",
     version="1.0.0"
 )
 
+app.include_router(document_router)
+
 
 @app.get("/")
-async def home():
+def home():
     return {
         "message": "Document Intelligence API is running"
     }
 
 
 @app.get("/health")
-async def health():
+def health():
     return {
         "status": "healthy"
     }

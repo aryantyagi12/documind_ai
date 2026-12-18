@@ -89,15 +89,44 @@ Do not restrict date extraction to calendar dates.
      return each as a separate candidate.
    - Do not assume the signing date is the effective date.
 
-2. EXPIRATION DATE:
-   - Extract explicit expiration dates.
-   - Extract contractual durations, such as 5 years or 10 years.
-   - Extract the event from which the duration begins.
-   - Example: "The agreement shall continue for ten years
-     from the date of delivery."
-   - Represent this as "10 years from the date of delivery".
-   - Do not calculate a calendar expiration date unless
-     the required starting date is explicitly available.
+2. 
+EXPIRATION DATE EXTRACTION RULES:
+
+1. Extract fixed calendar expiration dates when explicitly mentioned.
+
+2. Extract contractual duration clauses, such as:
+   - A term of five years.
+   - A term of ten years.
+   - A term beginning on a specified event and lasting for a defined period.
+
+3. Extract unlimited or indefinite duration:
+   - Unlimited period of time.
+   - Perpetual duration.
+   - Continues indefinitely.
+
+4. Extract event-based expiration conditions:
+   - Expiration of another agreement.
+   - Expiration of a license or operating term.
+   - Completion of a specified event.
+
+5. Extract termination-related end conditions when they define
+   when the contractual term ends.
+
+6. Do not confuse termination rights with the natural expiration
+   of a contract. Extract termination conditions separately only
+   when they describe the end of the contractual term.
+
+7. Do not calculate a calendar expiration date unless the source
+   explicitly provides enough information and the task permits
+   calculation.
+
+8. If the contract has multiple distinct expiration mechanisms,
+   extract each as a separate candidate.
+
+9. Preserve the exact supporting evidence from the document.
+
+10. Never invent an expiration date. If no relevant information
+    exists, return null.
 
 3. TERMINATION VS EXPIRATION:
    - Do not confuse early termination rights with natural

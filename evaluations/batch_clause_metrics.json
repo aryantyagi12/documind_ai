@@ -1,0 +1,332 @@
+{
+  "matching_method": "Exact normalized text containment, otherwise gold-token coverage",
+  "match_threshold": 0.5,
+  "contracts_evaluated": 5,
+  "field_metrics": {
+    "Parties": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 19,
+      "precision": 100.0,
+      "recall": 17.39,
+      "f1": 29.63
+    },
+    "Agreement Date": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 2,
+      "precision": 66.67,
+      "recall": 50.0,
+      "f1": 57.14
+    },
+    "Effective Date": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 83.33,
+      "recall": 83.33,
+      "f1": 83.33
+    },
+    "Expiration Date": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 3,
+      "precision": 50.0,
+      "recall": 25.0,
+      "f1": 33.33
+    },
+    "Governing Law": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "precision": 66.67,
+      "recall": 100.0,
+      "f1": 80.0
+    }
+  },
+  "overall": {
+    "tp": 16,
+    "fp": 5,
+    "fn": 25,
+    "precision": 76.19,
+    "recall": 39.02,
+    "f1": 51.61
+  },
+  "contract_reports": [
+    {
+      "contract_name": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+      "fields": {
+        "Parties": {
+          "gold_count": 5,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 4,
+          "precision": 100.0,
+          "recall": 20.0,
+          "f1": 33.33
+        },
+        "Agreement Date": {
+          "gold_count": 1,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Effective Date": {
+          "gold_count": 2,
+          "prediction_count": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        },
+        "Expiration Date": {
+          "gold_count": 1,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        },
+        "Governing Law": {
+          "gold_count": 1,
+          "prediction_count": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 50.0,
+          "recall": 100.0,
+          "f1": 66.67
+        }
+      }
+    },
+    {
+      "contract_name": "NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT",
+      "fields": {
+        "Parties": {
+          "gold_count": 2,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 100.0,
+          "recall": 50.0,
+          "f1": 66.67
+        },
+        "Agreement Date": {
+          "gold_count": 1,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        },
+        "Effective Date": {
+          "gold_count": 0,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Expiration Date": {
+          "gold_count": 0,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Governing Law": {
+          "gold_count": 0,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    {
+      "contract_name": "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT",
+      "fields": {
+        "Parties": {
+          "gold_count": 4,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 100.0,
+          "recall": 25.0,
+          "f1": 40.0
+        },
+        "Agreement Date": {
+          "gold_count": 1,
+          "prediction_count": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 50.0,
+          "recall": 100.0,
+          "f1": 66.67
+        },
+        "Effective Date": {
+          "gold_count": 2,
+          "prediction_count": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 50.0,
+          "recall": 50.0,
+          "f1": 50.0
+        },
+        "Expiration Date": {
+          "gold_count": 1,
+          "prediction_count": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Governing Law": {
+          "gold_count": 1,
+          "prediction_count": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 50.0,
+          "recall": 100.0,
+          "f1": 66.67
+        }
+      }
+    },
+    {
+      "contract_name": "SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement",
+      "fields": {
+        "Parties": {
+          "gold_count": 4,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Agreement Date": {
+          "gold_count": 0,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Effective Date": {
+          "gold_count": 1,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        },
+        "Expiration Date": {
+          "gold_count": 2,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Governing Law": {
+          "gold_count": 1,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        }
+      }
+    },
+    {
+      "contract_name": "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement",
+      "fields": {
+        "Parties": {
+          "gold_count": 8,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 7,
+          "precision": 100.0,
+          "recall": 12.5,
+          "f1": 22.22
+        },
+        "Agreement Date": {
+          "gold_count": 1,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Effective Date": {
+          "gold_count": 1,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        },
+        "Expiration Date": {
+          "gold_count": 0,
+          "prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Governing Law": {
+          "gold_count": 1,
+          "prediction_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        }
+      }
+    }
+  ]
+}

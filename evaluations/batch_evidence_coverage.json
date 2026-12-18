@@ -1,0 +1,1106 @@
+{
+  "matching_method": "Many-to-many exact normalized containment, otherwise gold-token coverage",
+  "match_threshold": 0.5,
+  "contracts_evaluated": 5,
+  "field_metrics": {
+    "Parties": {
+      "gold_count": 23,
+      "gold_found": 16,
+      "prediction_count": 4,
+      "supported_predictions": 4,
+      "gold_missed": 7,
+      "gold_coverage_percent": 69.57,
+      "unsupported_predictions": 0,
+      "evidence_support_rate_percent": 100.0
+    },
+    "Agreement Date": {
+      "gold_count": 4,
+      "gold_found": 2,
+      "prediction_count": 3,
+      "supported_predictions": 2,
+      "gold_missed": 2,
+      "gold_coverage_percent": 50.0,
+      "unsupported_predictions": 1,
+      "evidence_support_rate_percent": 66.67
+    },
+    "Effective Date": {
+      "gold_count": 6,
+      "gold_found": 5,
+      "prediction_count": 6,
+      "supported_predictions": 5,
+      "gold_missed": 1,
+      "gold_coverage_percent": 83.33,
+      "unsupported_predictions": 1,
+      "evidence_support_rate_percent": 83.33
+    },
+    "Expiration Date": {
+      "gold_count": 4,
+      "gold_found": 1,
+      "prediction_count": 2,
+      "supported_predictions": 1,
+      "gold_missed": 3,
+      "gold_coverage_percent": 25.0,
+      "unsupported_predictions": 1,
+      "evidence_support_rate_percent": 50.0
+    },
+    "Governing Law": {
+      "gold_count": 4,
+      "gold_found": 4,
+      "prediction_count": 6,
+      "supported_predictions": 4,
+      "gold_missed": 0,
+      "gold_coverage_percent": 100.0,
+      "unsupported_predictions": 2,
+      "evidence_support_rate_percent": 66.67
+    }
+  },
+  "overall": {
+    "gold_count": 41,
+    "gold_found": 28,
+    "gold_missed": 13,
+    "gold_coverage_percent": 68.29,
+    "prediction_count": 21,
+    "supported_predictions": 16,
+    "unsupported_predictions": 5,
+    "evidence_support_rate_percent": 76.19
+  },
+  "contract_reports": [
+    {
+      "contract_name": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+      "fields": {
+        "Parties": {
+          "gold_count": 5,
+          "gold_found": 3,
+          "gold_missed": 2,
+          "gold_coverage_percent": 60.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "Distributor",
+              "found": false,
+              "matching_predictions": []
+            },
+            {
+              "gold_text": "Electric City Corp.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Electric City Corp. and Electric City of Illinois L.L.C.",
+                  "score": 1.0,
+                  "evidence": "Electric City Corp.\nElectric City of Illinois L.L.C."
+                }
+              ]
+            },
+            {
+              "gold_text": "Electric City of Illinois L.L.C.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Electric City Corp. and Electric City of Illinois L.L.C.",
+                  "score": 1.0,
+                  "evidence": "Electric City Corp.\nElectric City of Illinois L.L.C."
+                }
+              ]
+            },
+            {
+              "gold_text": "Company",
+              "found": false,
+              "matching_predictions": []
+            },
+            {
+              "gold_text": "Electric City of Illinois LLC",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Electric City Corp. and Electric City of Illinois L.L.C.",
+                  "score": 1.0,
+                  "evidence": "Electric City Corp.\nElectric City of Illinois L.L.C."
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "Electric City Corp. and Electric City of Illinois L.L.C.",
+              "evidence": "Electric City Corp.\nElectric City of Illinois L.L.C.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "Electric City Corp.",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Electric City of Illinois L.L.C.",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Electric City of Illinois LLC",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "Agreement Date": {
+          "gold_count": 1,
+          "gold_found": 0,
+          "gold_missed": 1,
+          "gold_coverage_percent": 0.0,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [
+            {
+              "gold_text": "7th day of September, 1999.",
+              "found": false,
+              "matching_predictions": []
+            }
+          ],
+          "prediction_details": []
+        },
+        "Effective Date": {
+          "gold_count": 2,
+          "gold_found": 2,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 2,
+          "supported_predictions": 2,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "The term of this  Agreement  shall be ten (10)                            years (the \"Term\")  which shall  commence on the date                            upon which the Company  delivers to  Distributor  the                            last Sample, as defined  hereinafter.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter",
+                  "score": 1.0,
+                  "evidence": "The term of this Agreement shall be ten (10) years (the \"Term\") which shall commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter."
+                }
+              ]
+            },
+            {
+              "gold_text": "Unless  earlier   terminated   otherwise  provided                   therein,  this  Agreement,  subject to the  commencement  date                   established  in Section 1.3,  shall be effective  immediately.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 1,
+                  "prediction_value": "immediately",
+                  "score": 0.714,
+                  "evidence": "this Agreement, subject to the commencement date established in Section 1.3, shall be effective immediately."
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter",
+              "evidence": "The term of this Agreement shall be ten (10) years (the \"Term\") which shall commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "The term of this  Agreement  shall be ten (10)                            years (the \"Term\")  which shall  commence on the date                            upon which the Company  delivers to  Distributor  the                            last Sample, as defined  hereinafter.",
+                  "score": 1.0
+                }
+              ]
+            },
+            {
+              "prediction_index": 1,
+              "prediction_value": "immediately",
+              "evidence": "this Agreement, subject to the commencement date established in Section 1.3, shall be effective immediately.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "Unless  earlier   terminated   otherwise  provided                   therein,  this  Agreement,  subject to the  commencement  date                   established  in Section 1.3,  shall be effective  immediately.",
+                  "score": 0.714
+                }
+              ]
+            }
+          ]
+        },
+        "Expiration Date": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "The term of this  Agreement  shall be ten (10)                            years (the \"Term\")  which shall  commence on the date                            upon which the Company  delivers to  Distributor  the                            last Sample, as defined  hereinafter.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "ten (10) years from the date upon which the Company delivers to Distributor the last Sample",
+                  "score": 1.0,
+                  "evidence": "The term of this Agreement shall be ten (10) years (the \"Term\") which shall commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter."
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "ten (10) years from the date upon which the Company delivers to Distributor the last Sample",
+              "evidence": "The term of this Agreement shall be ten (10) years (the \"Term\") which shall commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "The term of this  Agreement  shall be ten (10)                            years (the \"Term\")  which shall  commence on the date                            upon which the Company  delivers to  Distributor  the                            last Sample, as defined  hereinafter.",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "Governing Law": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 2,
+          "supported_predictions": 1,
+          "unsupported_predictions": 1,
+          "evidence_support_rate_percent": 50.0,
+          "gold_details": [
+            {
+              "gold_text": "This Agreement is to be construed according to the laws          of the State of Illinois.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 1,
+                  "prediction_value": "State of Illinois",
+                  "score": 1.0,
+                  "evidence": "This Agreement is to be construed according to the laws of the State of Illinois."
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "Illinois",
+              "evidence": "The parties acknowledge that the terms herein consist of there terms for Illinois.",
+              "supported": false,
+              "matching_gold": []
+            },
+            {
+              "prediction_index": 1,
+              "prediction_value": "State of Illinois",
+              "evidence": "This Agreement is to be construed according to the laws of the State of Illinois.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "This Agreement is to be construed according to the laws          of the State of Illinois.",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract_name": "NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT",
+      "fields": {
+        "Parties": {
+          "gold_count": 2,
+          "gold_found": 2,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "Co-Trustee",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Shelby J. Butterfield and BUTTERFIELD FAMILY TRUST",
+                  "score": 1.0,
+                  "evidence": "/s/ Shelby J. Butterfield Shelby J. Butterfield\nBUTTERFIELD FAMILY TRUST\nBy: /s/ Shelby J. Butterfield Shelby J. Butterfield Co-Trustee"
+                }
+              ]
+            },
+            {
+              "gold_text": "Shelby J. Butterfield",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Shelby J. Butterfield and BUTTERFIELD FAMILY TRUST",
+                  "score": 1.0,
+                  "evidence": "/s/ Shelby J. Butterfield Shelby J. Butterfield\nBUTTERFIELD FAMILY TRUST\nBy: /s/ Shelby J. Butterfield Shelby J. Butterfield Co-Trustee"
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "Shelby J. Butterfield and BUTTERFIELD FAMILY TRUST",
+              "evidence": "/s/ Shelby J. Butterfield Shelby J. Butterfield\nBUTTERFIELD FAMILY TRUST\nBy: /s/ Shelby J. Butterfield Shelby J. Butterfield Co-Trustee",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "Co-Trustee",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Shelby J. Butterfield",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "Agreement Date": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "March 27, 2020.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "March 27, 2020",
+                  "score": 1.0,
+                  "evidence": "Dated: March 27, 2020."
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "March 27, 2020",
+              "evidence": "Dated: March 27, 2020.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "March 27, 2020.",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "Effective Date": {
+          "gold_count": 0,
+          "gold_found": 0,
+          "gold_missed": 0,
+          "gold_coverage_percent": null,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [],
+          "prediction_details": []
+        },
+        "Expiration Date": {
+          "gold_count": 0,
+          "gold_found": 0,
+          "gold_missed": 0,
+          "gold_coverage_percent": null,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [],
+          "prediction_details": []
+        },
+        "Governing Law": {
+          "gold_count": 0,
+          "gold_found": 0,
+          "gold_missed": 0,
+          "gold_coverage_percent": null,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [],
+          "prediction_details": []
+        }
+      }
+    },
+    {
+      "contract_name": "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT",
+      "fields": {
+        "Parties": {
+          "gold_count": 4,
+          "gold_found": 4,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "Nanjing Tuniu Technology Co., Ltd.,",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Nanjing Tuniu Technology Co., Ltd. and Beijing Tuniu Technology Co., Ltd.",
+                  "score": 1.0,
+                  "evidence": "Party A: Nanjing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager\nParty B: Beijing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager"
+                }
+              ]
+            },
+            {
+              "gold_text": "Beijing Tuniu Technology Co., Ltd.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Nanjing Tuniu Technology Co., Ltd. and Beijing Tuniu Technology Co., Ltd.",
+                  "score": 1.0,
+                  "evidence": "Party A: Nanjing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager\nParty B: Beijing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager"
+                }
+              ]
+            },
+            {
+              "gold_text": "Party A",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Nanjing Tuniu Technology Co., Ltd. and Beijing Tuniu Technology Co., Ltd.",
+                  "score": 1.0,
+                  "evidence": "Party A: Nanjing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager\nParty B: Beijing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager"
+                }
+              ]
+            },
+            {
+              "gold_text": "Party B",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Nanjing Tuniu Technology Co., Ltd. and Beijing Tuniu Technology Co., Ltd.",
+                  "score": 1.0,
+                  "evidence": "Party A: Nanjing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager\nParty B: Beijing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager"
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "Nanjing Tuniu Technology Co., Ltd. and Beijing Tuniu Technology Co., Ltd.",
+              "evidence": "Party A: Nanjing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager\nParty B: Beijing Tuniu Technology Co., Ltd.\nAddress: Tuiniu Building, 699-32Xuanwu Avenue, Xuanwu District, Nanjing Fax No.: (86 25) 86853999 Attention: General Manager",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "Nanjing Tuniu Technology Co., Ltd.,",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Beijing Tuniu Technology Co., Ltd.",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Party A",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Party B",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "Agreement Date": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 2,
+          "supported_predictions": 1,
+          "unsupported_predictions": 1,
+          "evidence_support_rate_percent": 50.0,
+          "gold_details": [
+            {
+              "gold_text": "January 24, 2014",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "January 24, 2014",
+                  "score": 1.0,
+                  "evidence": "This Cooperation Agreement (2014 Amendment) (this \"Agreement\") is entered into on January 24, 2014 in Beijing by and between:"
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "January 24, 2014",
+              "evidence": "This Cooperation Agreement (2014 Amendment) (this \"Agreement\") is entered into on January 24, 2014 in Beijing by and between:",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "January 24, 2014",
+                  "score": 1.0
+                }
+              ]
+            },
+            {
+              "prediction_index": 1,
+              "prediction_value": "September 17, 2008",
+              "evidence": "The Parties have entered into the Cooperation Agreement on September 17, 2008 in respect of the aforementioned cooperative matters (the \"Original Cooperation Agreement\").",
+              "supported": false,
+              "matching_gold": []
+            }
+          ]
+        },
+        "Effective Date": {
+          "gold_count": 2,
+          "gold_found": 1,
+          "gold_missed": 1,
+          "gold_coverage_percent": 50.0,
+          "prediction_count": 2,
+          "supported_predictions": 1,
+          "unsupported_predictions": 1,
+          "evidence_support_rate_percent": 50.0,
+          "gold_details": [
+            {
+              "gold_text": "This Agreement shall take effect as of the date when the authorized representatives of the Parties sign hereon.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 1,
+                  "prediction_value": "the date when the authorized representatives of the Parties sign hereon",
+                  "score": 1.0,
+                  "evidence": "This Agreement shall take effect as of the date when the authorized representatives of the Parties sign hereon."
+                }
+              ]
+            },
+            {
+              "gold_text": "January 24, 2014",
+              "found": false,
+              "matching_predictions": []
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "execution date hereof",
+              "evidence": "commence from the execution date hereof",
+              "supported": false,
+              "matching_gold": []
+            },
+            {
+              "prediction_index": 1,
+              "prediction_value": "the date when the authorized representatives of the Parties sign hereon",
+              "evidence": "This Agreement shall take effect as of the date when the authorized representatives of the Parties sign hereon.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "This Agreement shall take effect as of the date when the authorized representatives of the Parties sign hereon.",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "Expiration Date": {
+          "gold_count": 1,
+          "gold_found": 0,
+          "gold_missed": 1,
+          "gold_coverage_percent": 0.0,
+          "prediction_count": 1,
+          "supported_predictions": 0,
+          "unsupported_predictions": 1,
+          "evidence_support_rate_percent": 0.0,
+          "gold_details": [
+            {
+              "gold_text": "Party A and Party B agree and confirm that the term of cooperation under this Agreement shall commence from the execution date hereof and end on the expiration date of the operation term of Party B (\"Term of Cooperation\").",
+              "found": false,
+              "matching_predictions": []
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "expiration date of the operation term of Party B",
+              "evidence": "end on the expiration date of the operation term of Party B",
+              "supported": false,
+              "matching_gold": []
+            }
+          ]
+        },
+        "Governing Law": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 2,
+          "supported_predictions": 1,
+          "unsupported_predictions": 1,
+          "evidence_support_rate_percent": 50.0,
+          "gold_details": [
+            {
+              "gold_text": "This Agreement shall be governed by and interpreted pursuant to the laws of the People's Republic of China that are promulgated and are publicly available, provided that the general international business practices shall apply if the laws of the People's Republic of China that are promulgated and are publicly available do not involve any matter in relation to this Agreement.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 1,
+                  "prediction_value": "People's Republic of China",
+                  "score": 0.6,
+                  "evidence": "This Agreement shall be governed by and interpreted pursuant to the laws of the People's Republic of China that are promulgated and are publicly available"
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "laws of the People's Republic of China",
+              "evidence": "This Agreement shall be governed by and interpreted pursuant to the laws of the People's Republic of China",
+              "supported": false,
+              "matching_gold": []
+            },
+            {
+              "prediction_index": 1,
+              "prediction_value": "People's Republic of China",
+              "evidence": "This Agreement shall be governed by and interpreted pursuant to the laws of the People's Republic of China that are promulgated and are publicly available",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "This Agreement shall be governed by and interpreted pursuant to the laws of the People's Republic of China that are promulgated and are publicly available, provided that the general international business practices shall apply if the laws of the People's Republic of China that are promulgated and are publicly available do not involve any matter in relation to this Agreement.",
+                  "score": 0.6
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract_name": "SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement",
+      "fields": {
+        "Parties": {
+          "gold_count": 4,
+          "gold_found": 0,
+          "gold_missed": 4,
+          "gold_coverage_percent": 0.0,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [
+            {
+              "gold_text": "Software Publishers",
+              "found": false,
+              "matching_predictions": []
+            },
+            {
+              "gold_text": "element 5 GmbH, Vogelsanger Strasse 78, 50823 Cologne, Germany and its subsidiaries (together hereafter, \"element 5\")",
+              "found": false,
+              "matching_predictions": []
+            },
+            {
+              "gold_text": "Web site owners (hereafter, \"Affiliates\")",
+              "found": false,
+              "matching_predictions": []
+            },
+            {
+              "gold_text": "who wish to make use of the additional service provided by element 5 (hereafter, \"Affiliate Management\"",
+              "found": false,
+              "matching_predictions": []
+            }
+          ],
+          "prediction_details": []
+        },
+        "Agreement Date": {
+          "gold_count": 0,
+          "gold_found": 0,
+          "gold_missed": 0,
+          "gold_coverage_percent": null,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [],
+          "prediction_details": []
+        },
+        "Effective Date": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "The term of this Agreement will begin upon acceptance of Affiliate's Program application and will end when terminated by either party of this Agreement.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "upon acceptance of Affiliate's Program application",
+                  "score": 1.0,
+                  "evidence": "The term of this Agreement will begin upon acceptance of Affiliate's Program application and will end when terminated by either party of this Agreement."
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "upon acceptance of Affiliate's Program application",
+              "evidence": "The term of this Agreement will begin upon acceptance of Affiliate's Program application and will end when terminated by either party of this Agreement.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "The term of this Agreement will begin upon acceptance of Affiliate's Program application and will end when terminated by either party of this Agreement.",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "Expiration Date": {
+          "gold_count": 2,
+          "gold_found": 0,
+          "gold_missed": 2,
+          "gold_coverage_percent": 0.0,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [
+            {
+              "gold_text": "This Agreement is entered into for an unlimited period of time.",
+              "found": false,
+              "matching_predictions": []
+            },
+            {
+              "gold_text": "The term of this Agreement will begin upon acceptance of Affiliate's Program application and will end when terminated by either party of this Agreement.",
+              "found": false,
+              "matching_predictions": []
+            }
+          ],
+          "prediction_details": []
+        },
+        "Governing Law": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "Even in case of agreements with foreign (non-German) Software Publishers and Affiliates, the law of the Federal Republic of Germany applies.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "law of the Federal Republic of Germany",
+                  "score": 1.0,
+                  "evidence": "Even in case of agreements with foreign (non-German) Software Publishers and Affiliates, the law of the Federal Republic of Germany applies."
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "law of the Federal Republic of Germany",
+              "evidence": "Even in case of agreements with foreign (non-German) Software Publishers and Affiliates, the law of the Federal Republic of Germany applies.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "Even in case of agreements with foreign (non-German) Software Publishers and Affiliates, the law of the Federal Republic of Germany applies.",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract_name": "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement",
+      "fields": {
+        "Parties": {
+          "gold_count": 8,
+          "gold_found": 7,
+          "gold_missed": 1,
+          "gold_coverage_percent": 87.5,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "(collectively \"Broker Dealer\")",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+                  "score": 1.0,
+                  "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand."
+                }
+              ]
+            },
+            {
+              "gold_text": "Distributor",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+                  "score": 1.0,
+                  "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand."
+                }
+              ]
+            },
+            {
+              "gold_text": "Princor Financial Services Corporation",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+                  "score": 1.0,
+                  "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand."
+                }
+              ]
+            },
+            {
+              "gold_text": "Principal Life Insurance Company",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+                  "score": 1.0,
+                  "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand."
+                }
+              ]
+            },
+            {
+              "gold_text": "_______________________ and its duly licensed insurance affiliates indicated on the signature page of this   Agreement",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+                  "score": 1.0,
+                  "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand."
+                }
+              ]
+            },
+            {
+              "gold_text": "Issuer",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+                  "score": 1.0,
+                  "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand."
+                }
+              ]
+            },
+            {
+              "gold_text": "ABC Company",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+                  "score": 0.5,
+                  "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand."
+                }
+              ]
+            },
+            {
+              "gold_text": "Distributor, Issuer and Broker Dealer are   individually referred to as a \"Party\" and collectively as the \"Parties\"",
+              "found": false,
+              "matching_predictions": []
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "Principal Life Insurance Company, Princor Financial Services Corporation, and Broker Dealer",
+              "evidence": "Principal Life Insurance Company (\"Issuer\") and Princor Financial Services Corporation (\"Distributor\"), on the one hand, and _______________________ and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if any, (collectively \"Broker Dealer\"), on the other hand.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "(collectively \"Broker Dealer\")",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Distributor",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Princor Financial Services Corporation",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Principal Life Insurance Company",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "_______________________ and its duly licensed insurance affiliates indicated on the signature page of this   Agreement",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "Issuer",
+                  "score": 1.0
+                },
+                {
+                  "gold_text": "ABC Company",
+                  "score": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        "Agreement Date": {
+          "gold_count": 1,
+          "gold_found": 0,
+          "gold_missed": 1,
+          "gold_coverage_percent": 0.0,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [
+            {
+              "gold_text": "this ______ day of ________________, 2013,",
+              "found": false,
+              "matching_predictions": []
+            }
+          ],
+          "prediction_details": []
+        },
+        "Effective Date": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "this ______ day of ________________, 2013",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "effective this ______ day of ________________, 2013",
+                  "score": 1.0,
+                  "evidence": "effective this ______ day of ________________, 2013"
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "effective this ______ day of ________________, 2013",
+              "evidence": "effective this ______ day of ________________, 2013",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "this ______ day of ________________, 2013",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "Expiration Date": {
+          "gold_count": 0,
+          "gold_found": 0,
+          "gold_missed": 0,
+          "gold_coverage_percent": null,
+          "prediction_count": 0,
+          "supported_predictions": 0,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": null,
+          "gold_details": [],
+          "prediction_details": []
+        },
+        "Governing Law": {
+          "gold_count": 1,
+          "gold_found": 1,
+          "gold_missed": 0,
+          "gold_coverage_percent": 100.0,
+          "prediction_count": 1,
+          "supported_predictions": 1,
+          "unsupported_predictions": 0,
+          "evidence_support_rate_percent": 100.0,
+          "gold_details": [
+            {
+              "gold_text": "This Agreement shall be governed by and construed in accordance with the laws of the State of Iowa.",
+              "found": true,
+              "matching_predictions": [
+                {
+                  "prediction_index": 0,
+                  "prediction_value": "State of Iowa",
+                  "score": 1.0,
+                  "evidence": "This Agreement shall be governed by and construed in accordance with the laws of the State of Iowa."
+                }
+              ]
+            }
+          ],
+          "prediction_details": [
+            {
+              "prediction_index": 0,
+              "prediction_value": "State of Iowa",
+              "evidence": "This Agreement shall be governed by and construed in accordance with the laws of the State of Iowa.",
+              "supported": true,
+              "matching_gold": [
+                {
+                  "gold_text": "This Agreement shall be governed by and construed in accordance with the laws of the State of Iowa.",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
