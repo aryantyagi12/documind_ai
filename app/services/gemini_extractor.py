@@ -40,40 +40,6 @@ Extract these five fields:
 4. expiration_date
 5. governing_law
 
-RULES:
-
-1. Use only the provided contract text.
-2. Never invent information.
-3. Return null when a field is not explicitly supported.
-4. Evidence must be copied exactly from the source text.
-5. Use the supplied PDF page number.
-6. Agreement date means the date the agreement was
-   entered into, signed, or executed.
-7. Do NOT treat "Last Updated", "Last Revised",
-   or amendment dates as the original agreement date.
-8. Do not confuse agreement date and effective date.
-9. Do not assume an expiration date from a termination clause.
-10. Identify parties primarily from the introductory paragraph,
-    agreement opening statement, or explicitly labelled
-    parties section.
-
-11. Do not extract parties merely because their names appear
-    in termination, indemnification, payment, or other clauses.
-
-12. Preserve the exact legal entity names appearing in the
-    introductory party definition.
-
-13. If one party is identified only as "you" or "Affiliate",
-    preserve that generic description and do not invent
-    its legal identity.
-
-14. Do not return the same parties in different orders
-    as separate candidates.
-CURRENT PDF PAGE: {page_number}
-
-CONTRACT TEXT:
-{text}
-
 IMPORTANT DATE EXTRACTION RULES:
 
 Do not restrict date extraction to calendar dates.
@@ -141,6 +107,43 @@ EXPIRATION DATE EXTRACTION RULES:
      is unknown, still extract the contractual condition.
    - Return null only when no relevant information is found.
 
+
+
+RULES:
+
+1. Use only the provided contract text.
+2. Never invent information.
+3. Return null when a field is not explicitly supported.
+4. Evidence must be copied exactly from the source text.
+5. Use the supplied PDF page number.
+6. Agreement date means the date the agreement was
+   entered into, signed, or executed.
+7. Do NOT treat "Last Updated", "Last Revised",
+   or amendment dates as the original agreement date.
+8. Do not confuse agreement date and effective date.
+9. Do not assume an expiration date from a termination clause.
+10. Identify parties primarily from the introductory paragraph,
+    agreement opening statement, or explicitly labelled
+    parties section.
+
+11. Do not extract parties merely because their names appear
+    in termination, indemnification, payment, or other clauses.
+
+12. Preserve the exact legal entity names appearing in the
+    introductory party definition.
+
+13. If one party is identified only as "you" or "Affiliate",
+    preserve that generic description and do not invent
+    its legal identity.
+
+14. Do not return the same parties in different orders
+    as separate candidates.
+CURRENT PDF PAGE: {page_number}
+
+CONTRACT TEXT:
+{text}
+
+
 """
 
         for attempt in range(3):
@@ -148,6 +151,8 @@ EXPIRATION DATE EXTRACTION RULES:
             try:
 
                 self.wait_for_rate_limit()
+
+                request_start = time.perf_counter()
 
                 response = self.client.models.generate_content(
                     model=self.model,
@@ -157,6 +162,13 @@ EXPIRATION DATE EXTRACTION RULES:
                         response_schema=ContractExtraction,
                         temperature=0
                     )
+                )
+
+                request_time = time.perf_counter() - request_start
+
+                print(
+                    f"Gemini API response time: {request_time:.2f} seconds "
+                    f"| Page: {page_number}"
                 )
 
                 self.last_request_time = time.monotonic()

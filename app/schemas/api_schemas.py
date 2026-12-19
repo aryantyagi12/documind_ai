@@ -1,13 +1,14 @@
-
 from pydantic import BaseModel
-from typing import Any
+from typing import Any, Optional
 
 
 class DocumentUploadResponse(BaseModel):
+    is_duplicate: bool = False
     document_id: str
-    run_id: str
-    filename: str
-    total_chunks: int
-    successful_chunks: int
-    failed_chunks: int
-    fields: dict[str, Any]
+    status: Optional[str] = None
+    run_id: Optional[str] = None
+    filename: Optional[str] = None
+    total_chunks: Optional[int] = None
+    successful_chunks: Optional[int] = None
+    failed_chunks: Optional[int] = None
+    fields: Optional[dict[str, Any]] = None

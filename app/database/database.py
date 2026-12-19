@@ -193,6 +193,65 @@ class DatabaseManager:
 
 
     
+    def get_all_documents(self, limit: int = 20, offset: int = 0):
+
+        connection = self.get_connection()
+
+        try:
+            rows = connection.execute(
+                """
+                SELECT *
+                FROM documents
+                ORDER BY created_at DESC
+                LIMIT ? OFFSET ?
+                """,
+                [limit, offset]
+            ).fetchall()
+
+            columns = [
+                description[0]
+                for description in connection.description
+            ]
+
+            return [
+                dict(zip(columns, row))
+                for row in rows
+            ]
+
+        finally:
+            connection.close()
+
+
+
+    def get_extraction_run(self, run_id: str):
+
+        connection = self.get_connection()
+
+        try:
+            row = connection.execute(
+                """
+                SELECT *
+                FROM extraction_runs
+                WHERE run_id = ?
+                """,
+                [run_id]
+            ).fetchone()
+
+            if not row:
+                return None
+
+            columns = [
+                description[0]
+                for description in connection.description
+            ]
+
+            return dict(zip(columns, row))
+
+        finally:
+            connection.close()
+
+
+    
     def save_extraction(self, document_id: str, result: dict) -> str:
 
         connection = self.get_connection()
