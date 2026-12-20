@@ -1,9 +1,12 @@
 
 from contextlib import asynccontextmanager
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.document_routes import (
     router as document_router,
@@ -51,8 +54,17 @@ app.include_router(document_router)
 app.include_router(extraction_router)
 
 
+FRONTEND_DIST_DIR = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+_ASSETS_DIR = FRONTEND_DIST_DIR / "assets"
+if _ASSETS_DIR.is_dir():
+    app.mount("/assets", StaticFiles(directory=str(_ASSETS_DIR)), name="assets")
+
+
 @app.get("/")
 def home():
+    index_file = FRONTEND_DIST_DIR / "index.html"
+    if index_file.is_file():
+        return FileResponse(str(index_file))
     return {
         "message": "Document Intelligence API is running"
     }

@@ -9,3 +9,5 @@ data/*.duckdb*
 data/raw/*
 evaluations/
 tests/
+frontend/node_modules/
+frontend/dist/

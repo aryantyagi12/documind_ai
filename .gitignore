@@ -23,3 +23,7 @@ data/processed/
 # OS files
 .DS_Store
 dataset/
+
+# Frontend build & dependencies
+node_modules/
+frontend/dist/

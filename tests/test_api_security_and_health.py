@@ -44,6 +44,23 @@ class TestApiSecurityAndHealth(unittest.TestCase):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 503)
 
+    def test_home_serves_frontend_when_built_or_json_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist_dir = Path(tmp)
+            with patch("app.main.FRONTEND_DIST_DIR", dist_dir):
+                res_json = self.client.get("/")
+                self.assertEqual(res_json.status_code, 200)
+                self.assertEqual(
+                    res_json.json(),
+                    {"message": "Document Intelligence API is running"},
+                )
+
+                (dist_dir / "index.html").write_text("<html><body>UI</body></html>", encoding="utf-8")
+                res_html = self.client.get("/")
+                self.assertEqual(res_html.status_code, 200)
+                self.assertIn("text/html", res_html.headers["content-type"])
+                self.assertIn("UI", res_html.text)
+
     def test_api_key_protects_v1_endpoints_when_configured(self):
         with patch("app.api.document_routes.config.API_KEY", "super-secret-key"):
             # Missing key -> 401
