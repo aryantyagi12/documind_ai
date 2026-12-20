@@ -1,13 +1,5 @@
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
-function buildHeaders(apiKey, extra = {}) {
-  const headers = { ...extra };
-  if (apiKey && apiKey.trim()) {
-    headers["X-API-Key"] = apiKey.trim();
-  }
-  return headers;
-}
-
 async function parseErrorMessage(response) {
   try {
     const body = await response.json();
@@ -30,10 +22,9 @@ export async function checkHealth() {
   return response.json();
 }
 
-export async function listDocuments(apiKey, limit = 20, offset = 0) {
+export async function listDocuments(limit = 20, offset = 0) {
   const response = await fetch(
-    `${API_BASE}/api/v1/documents/?limit=${limit}&offset=${offset}`,
-    { headers: buildHeaders(apiKey) }
+    `${API_BASE}/api/v1/documents/?limit=${limit}&offset=${offset}`
   );
   if (!response.ok) {
     const err = new Error(await parseErrorMessage(response));
@@ -43,13 +34,12 @@ export async function listDocuments(apiKey, limit = 20, offset = 0) {
   return response.json();
 }
 
-export async function uploadDocument(file, apiKey) {
+export async function uploadDocument(file) {
   const formData = new FormData();
   formData.append("file", file);
 
   const response = await fetch(`${API_BASE}/api/v1/documents/upload`, {
     method: "POST",
-    headers: buildHeaders(apiKey),
     body: formData,
   });
 
@@ -61,10 +51,9 @@ export async function uploadDocument(file, apiKey) {
   return response.json();
 }
 
-export async function getDocumentResults(documentId, apiKey) {
+export async function getDocumentResults(documentId) {
   const response = await fetch(
-    `${API_BASE}/api/v1/documents/${encodeURIComponent(documentId)}/results`,
-    { headers: buildHeaders(apiKey) }
+    `${API_BASE}/api/v1/documents/${encodeURIComponent(documentId)}/results`
   );
   if (!response.ok) {
     const err = new Error(await parseErrorMessage(response));
@@ -74,10 +63,9 @@ export async function getDocumentResults(documentId, apiKey) {
   return response.json();
 }
 
-export async function getExtractionRun(runId, apiKey) {
+export async function getExtractionRun(runId) {
   const response = await fetch(
-    `${API_BASE}/api/v1/extractions/${encodeURIComponent(runId)}`,
-    { headers: buildHeaders(apiKey) }
+    `${API_BASE}/api/v1/extractions/${encodeURIComponent(runId)}`
   );
   if (!response.ok) {
     const err = new Error(await parseErrorMessage(response));

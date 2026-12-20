@@ -34,9 +34,6 @@ function formatDuration(seconds) {
 }
 
 export default function App() {
-  const [apiKey, setApiKey] = useState(
-    () => sessionStorage.getItem("doc_intel_api_key") || ""
-  );
   const [health, setHealth] = useState({ state: "checking", detail: "" });
   const [documents, setDocuments] = useState([]);
   const [loadingDocs, setLoadingDocs] = useState(false);
@@ -49,15 +46,6 @@ export default function App() {
 
   const [activeExtraction, setActiveExtraction] = useState(null);
   const fileInputRef = useRef(null);
-
-  const handleApiKeyChange = (value) => {
-    setApiKey(value);
-    if (value.trim()) {
-      sessionStorage.setItem("doc_intel_api_key", value.trim());
-    } else {
-      sessionStorage.removeItem("doc_intel_api_key");
-    }
-  };
 
   const refreshHealth = useCallback(async () => {
     try {
@@ -74,18 +62,14 @@ export default function App() {
   const refreshDocuments = useCallback(async () => {
     setLoadingDocs(true);
     try {
-      const res = await listDocuments(apiKey, 20, 0);
+      const res = await listDocuments(20, 0);
       setDocuments(res.documents || []);
     } catch (err) {
-      if (err.status === 401) {
-        setErrorBanner(
-          "API key required or invalid. Enter your X-API-Key above to access documents."
-        );
-      }
+      setErrorBanner(err.message);
     } finally {
       setLoadingDocs(false);
     }
-  }, [apiKey]);
+  }, []);
 
   useEffect(() => {
     refreshHealth();
@@ -123,11 +107,11 @@ export default function App() {
     setErrorBanner("");
     setInfoBanner("");
     try {
-      const resultsRes = await getDocumentResults(doc.document_id, apiKey);
+      const resultsRes = await getDocumentResults(doc.document_id);
       let runMeta = null;
       if (resultsRes.run_id) {
         try {
-          runMeta = await getExtractionRun(resultsRes.run_id, apiKey);
+          runMeta = await getExtractionRun(resultsRes.run_id);
         } catch {
           runMeta = null;
         }
@@ -161,7 +145,7 @@ export default function App() {
     setInfoBanner("");
 
     try {
-      const data = await uploadDocument(selectedFile, apiKey);
+      const data = await uploadDocument(selectedFile);
 
       if (data.is_duplicate) {
         setInfoBanner(
@@ -173,6 +157,11 @@ export default function App() {
           status: data.status,
         });
       } else {
+        if (data.llm_error) {
+          setErrorBanner(
+            `${data.llm_error} (${data.failed_chunks}/${data.total_chunks} chunk(s) failed)`
+          );
+        }
         setActiveExtraction({
           filename: data.filename || selectedFile.name,
           document_id: data.document_id,
@@ -191,7 +180,7 @@ export default function App() {
 
       await refreshDocuments();
     } catch (err) {
-      setErrorBanner(err.message);
+      setErrorBanner(err.message || "LLM error: Request failed.");
     } finally {
       setUploading(false);
     }
@@ -213,17 +202,6 @@ export default function App() {
         </div>
 
         <div className="topbar-controls">
-          <div className="api-key-box">
-            <label htmlFor="api-key-input">API Key</label>
-            <input
-              id="api-key-input"
-              type="password"
-              placeholder="Optional X-API-Key"
-              value={apiKey}
-              onChange={(e) => handleApiKeyChange(e.target.value)}
-            />
-          </div>
-
           <button
             type="button"
             className={`health-pill health-${health.state}`}

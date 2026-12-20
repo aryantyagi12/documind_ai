@@ -81,30 +81,6 @@ body {
   gap: 12px;
 }
 
-.api-key-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 10px;
-}
-
-.api-key-box label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.api-key-box input {
-  border: none;
-  outline: none;
-  font-size: 0.85rem;
-  width: 160px;
-  color: var(--text);
-}
-
 .health-pill {
   display: inline-flex;
   align-items: center;

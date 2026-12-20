@@ -13,3 +13,4 @@ class DocumentUploadResponse(BaseModel):
     failed_chunks: Optional[int] = None
     fields: Optional[dict[str, Any]] = None
     performance: Optional[dict[str, float]] = None
+    llm_error: Optional[str] = None

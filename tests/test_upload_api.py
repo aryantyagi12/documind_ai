@@ -8,7 +8,11 @@ import zipfile
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.services.document_service import EmptyDocumentError
+from app.services.document_service import (
+    DocumentService,
+    EmptyDocumentError,
+    LLMServiceError,
+)
 
 
 class TestUploadAPI(unittest.TestCase):
@@ -109,6 +113,51 @@ class TestUploadAPI(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 422)
         self._assert_no_leftover_files()
+
+    def test_llm_error_returns_502_with_message_and_cleans_up(self):
+        self.mock_service.process_document.side_effect = LLMServiceError(
+            "LLM error: Gemini API quota or token limit exceeded."
+        )
+        response = self.client.post(
+            "/api/v1/documents/upload",
+            files={"file": ("quota.pdf", b"%PDF-1.4\n%content", "application/pdf")},
+        )
+        self.assertEqual(response.status_code, 502)
+        self.assertIn("LLM error:", response.json()["detail"])
+        self._assert_no_leftover_files()
+
+    def test_document_service_raises_llm_error_when_all_chunks_fail(self):
+        svc = DocumentService.__new__(DocumentService)
+        svc.database = MagicMock()
+        svc.database.register_document.return_value = {
+            "is_duplicate": False,
+            "document_id": "doc-llm-fail",
+            "status": "uploaded",
+        }
+        svc.parser = MagicMock()
+        svc.parser.parse_document.return_value = {
+            "pages": [{"page_number": 1, "text": "Contract text"}]
+        }
+        svc.processor = MagicMock()
+        svc.processor.process_pages.return_value = [
+            {"chunk_number": 1, "page_number": 1, "text": "Contract text"}
+        ]
+        svc.extractor = MagicMock()
+        svc.extractor.extract_all_chunks.return_value = {
+            "fields": {},
+            "validation_errors": [
+                {"chunk_number": 1, "page_number": 1, "error": "429 RESOURCE_EXHAUSTED"}
+            ],
+            "total_chunks_attempted": 1,
+            "successful_chunks": 0,
+            "failed_chunks": 1,
+        }
+
+        with self.assertRaises(LLMServiceError) as ctx:
+            svc.process_document("dummy.pdf")
+
+        self.assertIn("LLM error: Gemini API quota", str(ctx.exception))
+        svc.database.delete_document.assert_called_once_with("doc-llm-fail")
 
     def test_unexpected_error_returns_sanitized_500_and_cleans_up(self):
         self.mock_service.process_document.side_effect = RuntimeError(

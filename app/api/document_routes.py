@@ -14,7 +14,11 @@ from fastapi.security import APIKeyHeader
 
 from app.core import config
 from app.core.config import MAX_UPLOAD_SIZE_BYTES, MAX_UPLOAD_SIZE_MB
-from app.services.document_service import DocumentService, EmptyDocumentError
+from app.services.document_service import (
+    DocumentService,
+    EmptyDocumentError,
+    LLMServiceError,
+)
 from app.schemas.api_schemas import DocumentUploadResponse
 
 logger = logging.getLogger(__name__)
@@ -190,6 +194,13 @@ def upload_document(file: UploadFile = File(...)):
     except EmptyDocumentError as error:
         raise HTTPException(
             status_code=422,
+            detail=str(error),
+        )
+
+    except LLMServiceError as error:
+        logger.error("LLM extraction error for '%s': %s", safe_filename, error)
+        raise HTTPException(
+            status_code=502,
             detail=str(error),
         )
 

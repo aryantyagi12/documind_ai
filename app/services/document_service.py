@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import re
 import time
 
 from app.services.document_parser import DocumentParser
@@ -10,6 +11,42 @@ from app.database.database import DatabaseManager
 
 class EmptyDocumentError(ValueError):
     """Raised when a document contains no extractable text."""
+
+
+class LLMServiceError(RuntimeError):
+    """Raised when the LLM fails to process the document (e.g. invalid/expired token or quota)."""
+
+
+def _classify_llm_error(validation_errors: list[dict]) -> str:
+    """Map raw Gemini API errors into a clear, safe user-facing LLM error message."""
+    combined = " ".join(str(err.get("error", "")) for err in validation_errors).upper()
+
+    if re.search(r"\b401\b", combined) or any(
+        tok in combined
+        for tok in ("UNAUTHENTICATED", "API_KEY_INVALID", "API KEY NOT VALID", "EXPIRED")
+    ):
+        return "LLM error: Gemini API key is invalid or expired."
+
+    if re.search(r"\b429\b", combined) or any(
+        tok in combined for tok in ("RESOURCE_EXHAUSTED", "QUOTA", "BILLING")
+    ):
+        return "LLM error: Gemini API quota or token limit exceeded."
+
+    if re.search(r"\b403\b", combined) or "PERMISSION_DENIED" in combined:
+        return "LLM error: Gemini API access denied or key lacks permission."
+
+    if re.search(r"\b(?:400|404)\b", combined) or any(
+        tok in combined for tok in ("INVALID_ARGUMENT", "NOT_FOUND")
+    ):
+        return "LLM error: Gemini API rejected the request (check model name or request)."
+
+    if re.search(r"\b(?:500|502|503|504)\b", combined) or any(
+        tok in combined
+        for tok in ("UNAVAILABLE", "TIMEOUT", "TIMED OUT", "CONNECTERROR", "GETADDRINFO")
+    ):
+        return "LLM error: Gemini API is temporarily unavailable or unreachable."
+
+    return "LLM error: Gemini extraction failed."
 
 
 class DocumentService:
@@ -82,6 +119,18 @@ class DocumentService:
                 time.perf_counter() - start
             )
 
+            chunk_errors = [
+                err for err in result.get("validation_errors", [])
+                if "field" not in err
+            ]
+
+            if result["successful_chunks"] == 0 and result["failed_chunks"] > 0:
+                raise LLMServiceError(_classify_llm_error(chunk_errors))
+
+            llm_warning = None
+            if result["failed_chunks"] > 0:
+                llm_warning = _classify_llm_error(chunk_errors)
+
             # 5. Save results
             start = time.perf_counter()
 
@@ -119,7 +168,8 @@ class DocumentService:
                 "successful_chunks": result["successful_chunks"],
                 "failed_chunks": result["failed_chunks"],
                 "fields": result["fields"],
-                "performance": timings
+                "performance": timings,
+                "llm_error": llm_warning,
             }
 
         except Exception:
