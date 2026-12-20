@@ -22,32 +22,45 @@ class ExtractedField(BaseModel):
 
 class ContractExtraction(BaseModel):
 
-    parties: ExtractedField = Field(
-        description="Names of the contracting parties."
-    )
-
-    agreement_date: ExtractedField = Field(
-        description="Date the agreement was signed or made."
-    )
-
-    effective_date: ExtractedField = Field(
+    parties: list[ExtractedField] = Field(
+        default_factory=list,
         description=(
-            "Extract the effective or commencement date. "
-            "It may be a calendar date, an immediate effective date, "
-            "or an event-based condition such as delivery of goods."
-        )
+            "Contracting parties identified in this text. "
+            "Return an empty list if none are present."
+        ),
     )
 
-    expiration_date: ExtractedField = Field(
+    agreement_date: list[ExtractedField] = Field(
+        default_factory=list,
         description=(
-            "Extract the agreement's natural expiration date or term. "
-            "It may be a calendar date or a contractual duration "
-            "such as ten years from a specified event. "
-            "Do not confuse expiration with early termination."
-        )
+            "Date the agreement was entered into, signed, or executed. "
+            "Return an empty list if not present."
+        ),
     )
 
-    governing_law: ExtractedField = Field(
-        description="Jurisdiction whose laws govern the agreement."
+    effective_date: list[ExtractedField] = Field(
+        default_factory=list,
+        description=(
+            "Effective or commencement dates/clauses (calendar date, "
+            "immediate effectiveness, or event-based start condition). "
+            "Return an empty list if none are present."
+        ),
+    )
+
+    expiration_date: list[ExtractedField] = Field(
+        default_factory=list,
+        description=(
+            "Natural expiration dates, contractual durations/terms, "
+            "unlimited/perpetual terms, or event-based end conditions "
+            "(not early termination rights). Return an empty list if none are present."
+        ),
+    )
+
+    governing_law: list[ExtractedField] = Field(
+        default_factory=list,
+        description=(
+            "Jurisdiction whose laws govern or construe the agreement. "
+            "Return an empty list if not present."
+        ),
     )
     

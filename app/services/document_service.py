@@ -8,6 +8,10 @@ from app.services.contract_extractor import ContractExtractor
 from app.database.database import DatabaseManager
 
 
+class EmptyDocumentError(ValueError):
+    """Raised when a document contains no extractable text."""
+
+
 class DocumentService:
 
     def __init__(self):
@@ -48,6 +52,11 @@ class DocumentService:
                 time.perf_counter() - start
             )
 
+            if not parsed.get("pages"):
+                raise EmptyDocumentError(
+                    "No extractable text found in the uploaded document."
+                )
+
             # 3. Create chunks
             start = time.perf_counter()
 
@@ -58,6 +67,11 @@ class DocumentService:
             timings["chunking"] = (
                 time.perf_counter() - start
             )
+
+            if not chunks:
+                raise EmptyDocumentError(
+                    "No text chunks could be created from the uploaded document."
+                )
 
             # 4. Gemini extraction
             start = time.perf_counter()
@@ -98,6 +112,7 @@ class DocumentService:
             return {
                 "is_duplicate": False,
                 "document_id": document["document_id"],
+                "status": "partial" if result["failed_chunks"] > 0 else "completed",
                 "run_id": run_id,
                 "filename": Path(file_path).name,
                 "total_chunks": len(chunks),
@@ -108,4 +123,5 @@ class DocumentService:
             }
 
         except Exception:
+            self.database.delete_document(document["document_id"])
             raise

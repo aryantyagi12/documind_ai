@@ -1,215 +1,219 @@
 
+from collections import deque
+import random
+import re
+import threading
 import time
 from google.genai import types
+import httpx
 
-from app.core.config import client, GEMINI_MODEL
+from app.core.config import (
+    client,
+    GEMINI_MODEL,
+    GEMINI_MIN_INTERVAL,
+    GEMINI_RPM_LIMIT,
+)
 from app.schemas.extraction import ContractExtraction
 
+SYSTEM_INSTRUCTION = """You are an expert commercial contract information extraction system.
 
-class GeminiExtractor:
-
-    def __init__(self):
-        self.client = client
-        self.model = GEMINI_MODEL
-        self.last_request_time = 0
-
-    def wait_for_rate_limit(self):
-        """
-        Keep requests approximately 5.2 seconds apart.
-        This targets fewer than 15 requests per minute.
-        """
-
-        elapsed = time.monotonic() - self.last_request_time
-        wait_time = 5.2 - elapsed
-
-        if wait_time > 0:
-            time.sleep(wait_time)
-
-    def extract_from_chunk(self, chunk: dict) -> ContractExtraction:
-
-        page_number = chunk["page_number"]
-        text = chunk["text"]
-
-        prompt = f"""
-You are an expert commercial contract information extraction system.
-
-Extract these five fields:
+Extract these five fields as lists of supported items (return [] when a field is not supported in the provided text):
 1. parties
 2. agreement_date
 3. effective_date
 4. expiration_date
 5. governing_law
 
-IMPORTANT DATE EXTRACTION RULES:
-
-Do not restrict date extraction to calendar dates.
-
-1. EFFECTIVE DATE:
-   - Extract explicit effective dates.
-   - Extract commencement dates defined through events.
-   - Examples: delivery of goods, completion of installation,
-     receipt of payment, or signing of the agreement.
-   - Extract clauses stating that the agreement becomes
-     effective immediately.
-   - If the agreement has multiple relevant clauses,
-     return each as a separate candidate.
-   - Do not assume the signing date is the effective date.
-
-2. 
-EXPIRATION DATE EXTRACTION RULES:
-
-1. Extract fixed calendar expiration dates when explicitly mentioned.
-
-2. Extract contractual duration clauses, such as:
-   - A term of five years.
-   - A term of ten years.
-   - A term beginning on a specified event and lasting for a defined period.
-
-3. Extract unlimited or indefinite duration:
-   - Unlimited period of time.
-   - Perpetual duration.
-   - Continues indefinitely.
-
-4. Extract event-based expiration conditions:
-   - Expiration of another agreement.
-   - Expiration of a license or operating term.
-   - Completion of a specified event.
-
-5. Extract termination-related end conditions when they define
-   when the contractual term ends.
-
-6. Do not confuse termination rights with the natural expiration
-   of a contract. Extract termination conditions separately only
-   when they describe the end of the contractual term.
-
-7. Do not calculate a calendar expiration date unless the source
-   explicitly provides enough information and the task permits
-   calculation.
-
-8. If the contract has multiple distinct expiration mechanisms,
-   extract each as a separate candidate.
-
-9. Preserve the exact supporting evidence from the document.
-
-10. Never invent an expiration date. If no relevant information
-    exists, return null.
-
-3. TERMINATION VS EXPIRATION:
-   - Do not confuse early termination rights with natural
-     expiration of the agreement.
-   - A termination clause is not automatically an
-     expiration date.
-
-4. EVIDENCE:
-   - Evidence must be copied exactly from the source text.
-   - Never invent dates, events, or durations.
-   - If a relevant clause is found but its calendar date
-     is unknown, still extract the contractual condition.
-   - Return null only when no relevant information is found.
-
-
-
 RULES:
-
-1. Use only the provided contract text.
-2. Never invent information.
-3. Return null when a field is not explicitly supported.
-4. Evidence must be copied exactly from the source text.
-5. Use the supplied PDF page number.
-6. Agreement date means the date the agreement was
-   entered into, signed, or executed.
-7. Do NOT treat "Last Updated", "Last Revised",
-   or amendment dates as the original agreement date.
-8. Do not confuse agreement date and effective date.
-9. Do not assume an expiration date from a termination clause.
-10. Identify parties primarily from the introductory paragraph,
-    agreement opening statement, or explicitly labelled
-    parties section.
-
-11. Do not extract parties merely because their names appear
-    in termination, indemnification, payment, or other clauses.
-
-12. Preserve the exact legal entity names appearing in the
-    introductory party definition.
-
-13. If one party is identified only as "you" or "Affiliate",
-    preserve that generic description and do not invent
-    its legal identity.
-
-14. Do not return the same parties in different orders
-    as separate candidates.
-CURRENT PDF PAGE: {page_number}
-
-CONTRACT TEXT:
-{text}
+1. Use only the provided contract text. Never invent information. Return [] when unsupported.
+2. Evidence must be copied verbatim from the source text.
+3. Use the supplied PDF page number.
+4. AGREEMENT DATE: The date THIS agreement was entered into, signed, or executed (including partially blank execution date templates if explicitly written as the agreement date). Do NOT treat "Last Updated", "Last Revised", amendment dates, or dates of prior/referenced agreements (e.g., an "Original Agreement") as this agreement's date. Do not confuse agreement date and effective date.
+5. EFFECTIVE DATE: Extract explicit effective dates, event-based commencement dates (e.g., delivery of goods, completion of installation, receipt of payment, signing), or clauses stating the agreement becomes effective immediately. Do NOT extract bare placeholder labels like "Effective Date" without an actual date, condition, or effective clause.
+6. EXPIRATION DATE: Extract every distinct fixed calendar expiration date, defined contractual duration (e.g., a term of five years, ten years, renewal term, or period starting on an event), unlimited/perpetual/indefinite duration, event-based end condition (expiration of another agreement/license/operating term or completion of an event), or termination condition only when it defines when the natural contractual term ends. Do not confuse early termination rights with natural expiration, and do not calculate dates unless explicitly supported.
+7. GOVERNING LAW: Extract only from explicit governing-law / choice-of-law / construction clauses specifying which state or country's laws govern or interpret the agreement. Do NOT extract incidental mentions of states/places (such as addresses, store rules, or program terms).
+8. PARTIES: Identify contracting parties from the introductory paragraph, agreement opening statement, explicitly labelled parties section, or signature block (only if not already defined in the intro). Do not extract parties merely because names or short aliases appear in body clauses (such as termination, indemnification, or payment). Preserve exact legal entity names; if a party is identified only as "you" or "Affiliate", preserve that generic description. Do not return the same parties in different orders as separate candidates."""
 
 
-"""
+class SynchronizedRateLimiter:
+    """Thread-safe rate limiter that atomically reserves send slots under a lock."""
 
-        for attempt in range(3):
+    def __init__(self, min_interval: float = 0.5, rpm_limit: int = 12):
+        self.min_interval = max(0.0, min_interval)
+        self.rpm_limit = max(0, rpm_limit)
+        self._lock = threading.Lock()
+        self._next_allowed_time = 0.0
+        self._cooldown_until = 0.0
+        self._request_times: deque[float] = deque()
 
+    def acquire(self) -> float:
+        """Reserve the next valid send timestamp and sleep outside the lock until ready."""
+        with self._lock:
+            now = time.monotonic()
+            send_at = max(now, self._next_allowed_time, self._cooldown_until)
+
+            if self.rpm_limit > 0:
+                window_start = send_at - 60.0
+                while self._request_times and self._request_times[0] <= window_start:
+                    self._request_times.popleft()
+
+                if len(self._request_times) >= self.rpm_limit:
+                    send_at = max(send_at, self._request_times[0] + 60.0)
+                    window_start = send_at - 60.0
+                    while self._request_times and self._request_times[0] <= window_start:
+                        self._request_times.popleft()
+
+                self._request_times.append(send_at)
+
+            if self.min_interval > 0:
+                self._next_allowed_time = send_at + self.min_interval
+
+        delay = send_at - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+
+        return send_at
+
+    def trigger_cooldown(self, seconds: float):
+        """Push all threads' next allowed request forward after a 429/503 response."""
+        if seconds <= 0:
+            return
+        with self._lock:
+            target = time.monotonic() + seconds
+            if target > self._cooldown_until:
+                self._cooldown_until = target
+
+
+_DEFAULT_RATE_LIMITER = SynchronizedRateLimiter(
+    min_interval=GEMINI_MIN_INTERVAL,
+    rpm_limit=GEMINI_RPM_LIMIT,
+)
+
+
+_PERMANENT_STATUS_CODES = {400, 401, 403, 404}
+_RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+_PERMANENT_ERROR_PATTERN = re.compile(
+    r"\b(?:400|401|403|404)\b|INVALID_ARGUMENT|UNAUTHENTICATED|PERMISSION_DENIED|NOT_FOUND|API KEY NOT VALID|API_KEY_INVALID",
+    re.IGNORECASE,
+)
+_RETRYABLE_ERROR_PATTERN = re.compile(
+    r"\b(?:429|500|502|503|504)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|INTERNAL|DEADLINE_EXCEEDED|BAD_GATEWAY|TIMEOUT|TIMED OUT|CONNECTION",
+    re.IGNORECASE,
+)
+
+
+def _is_retryable_error(error: Exception) -> bool:
+    """Return True only for temporary Gemini API/network errors, never permanent ones."""
+    if isinstance(error, (TimeoutError, ConnectionError, httpx.TransportError)):
+        return True
+
+    status_code = getattr(error, "code", None)
+    if isinstance(status_code, int):
+        if status_code in _PERMANENT_STATUS_CODES:
+            return False
+        if status_code in _RETRYABLE_STATUS_CODES:
+            return True
+
+    error_message = str(error)
+    if _PERMANENT_ERROR_PATTERN.search(error_message):
+        return False
+
+    return bool(_RETRYABLE_ERROR_PATTERN.search(error_message))
+
+
+def _extract_retry_delay_seconds(error_text: str) -> float | None:
+    """Parse server-suggested retry delay (e.g. 'retry in 4.2s' or 'retryDelay': '5s')."""
+    match = re.search(
+        r"retry(?:\s+in\s+|Delay['\":\s]+)(\d+(?:\.\d+)?)\s*s",
+        error_text,
+        re.IGNORECASE,
+    )
+    return float(match.group(1)) if match else None
+
+
+class GeminiExtractor:
+
+    def __init__(
+        self,
+        min_interval: float | None = None,
+        rpm_limit: int | None = None,
+    ):
+        self.client = client
+        self.model = GEMINI_MODEL
+        if min_interval is None and rpm_limit is None:
+            self._rate_limiter = _DEFAULT_RATE_LIMITER
+        else:
+            self._rate_limiter = SynchronizedRateLimiter(
+                min_interval=(
+                    GEMINI_MIN_INTERVAL if min_interval is None else min_interval
+                ),
+                rpm_limit=(
+                    GEMINI_RPM_LIMIT if rpm_limit is None else rpm_limit
+                ),
+            )
+
+    def wait_for_rate_limit(self):
+        """Acquire the next synchronized rate-limit slot before calling Gemini."""
+        self._rate_limiter.acquire()
+
+    def extract_from_chunk(self, chunk: dict) -> ContractExtraction:
+        page_numbers = chunk.get("page_numbers") or [chunk["page_number"]]
+        page_label = (
+            str(page_numbers[0])
+            if len(page_numbers) == 1
+            else f"{page_numbers[0]}-{page_numbers[-1]}"
+        )
+        text = chunk["text"]
+
+        prompt = f"CURRENT PDF PAGE(S): {page_label}\n\nCONTRACT TEXT:\n{text}"
+
+        max_attempts = 3
+        base_backoff = 2.0
+        previous_wait = 0.0
+
+        for attempt in range(max_attempts):
             try:
-
                 self.wait_for_rate_limit()
 
                 request_start = time.perf_counter()
-
                 response = self.client.models.generate_content(
                     model=self.model,
                     contents=prompt,
                     config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_INSTRUCTION,
                         response_mime_type="application/json",
                         response_schema=ContractExtraction,
-                        temperature=0
-                    )
+                        temperature=0,
+                    ),
                 )
-
                 request_time = time.perf_counter() - request_start
 
                 print(
                     f"Gemini API response time: {request_time:.2f} seconds "
-                    f"| Page: {page_number}"
+                    f"| Page(s): {page_label}"
                 )
-
-                self.last_request_time = time.monotonic()
 
                 if not response.text:
                     raise ValueError("Gemini returned an empty response")
 
-                return ContractExtraction.model_validate_json(
-                    response.text
-                )
+                return ContractExtraction.model_validate_json(response.text)
 
-            
             except Exception as error:
+                if not _is_retryable_error(error) or attempt == max_attempts - 1:
+                    raise
 
-                error_message = str(error).upper()
-
-                is_retryable = (
-                    "429" in error_message
-                    or "RESOURCE_EXHAUSTED" in error_message
-                    or "503" in error_message
-                    or "UNAVAILABLE" in error_message
+                backoff = base_backoff * (2 ** attempt)
+                server_delay = _extract_retry_delay_seconds(str(error)) or 0.0
+                wait_time = max(backoff, server_delay, previous_wait * 2.0) + random.uniform(
+                    0.1, 0.4
                 )
+                previous_wait = wait_time
 
-                if is_retryable:
-
-                    if attempt == 2:
-                        raise
-
-                    # Exponential backoff: 5, 10, 20 seconds
-                    wait_time = 5 * (2 ** attempt)
-
-                    print(
-                        f"Temporary Gemini API error. "
-                        f"Waiting {wait_time} seconds. "
-                        f"Retry {attempt + 1}/2"
-                    )
-
-                    time.sleep(wait_time)
-                    continue
-
-                raise
-
+                self._rate_limiter.trigger_cooldown(wait_time)
+                print(
+                    f"Temporary Gemini API error. "
+                    f"Waiting {wait_time:.2f} seconds before retry "
+                    f"{attempt + 1}/{max_attempts - 1}"
+                )
 
         raise RuntimeError("Gemini extraction failed after retries")

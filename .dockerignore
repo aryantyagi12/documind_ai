@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+dataset/
+data/*.duckdb*
+data/raw/*
+evaluations/
+tests/
